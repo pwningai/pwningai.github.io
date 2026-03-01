@@ -1,0 +1,12 @@
+<div class="post-card__meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  <span class="meta-sep">&middot;</span>
+  <span>{{ .ReadingTime }} min read</span>
+</div>
+{{ with .Params.tags }}
+  <div class="post-card__tags">
+    {{ range first 3 . }}
+      <a href="{{ "tags/" | absURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
+    {{ end }}
+  </div>
+{{ end }}

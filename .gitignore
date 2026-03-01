@@ -1,0 +1,27 @@
+# Hugo build output
+public/
+resources/
+.hugo_build.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node (if used for tooling)
+node_modules/
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

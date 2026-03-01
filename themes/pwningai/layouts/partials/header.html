@@ -1,0 +1,66 @@
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="site-brand" aria-label="{{ site.Title }} home">
+      <svg class="brand-icon" width="36" height="36" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Shield outline -->
+        <path d="M36 8L12 19V33C12 49.5 22.5 64 36 68C49.5 64 60 49.5 60 33V19L36 8Z" fill="none" stroke="var(--green)" stroke-width="2" opacity="0.35"/>
+        <!-- Neural nodes -->
+        <circle cx="36" cy="28" r="4.5" fill="var(--green)"/>
+        <circle cx="25" cy="42" r="3.2" fill="var(--green)" opacity="0.6"/>
+        <circle cx="47" cy="42" r="3.2" fill="var(--green)" opacity="0.6"/>
+        <circle cx="30" cy="52" r="2.5" fill="var(--green)" opacity="0.4"/>
+        <circle cx="42" cy="52" r="2.5" fill="var(--green)" opacity="0.4"/>
+        <!-- Neural connections -->
+        <line x1="36" y1="28" x2="25" y2="42" stroke="var(--green)" stroke-width="1.5" opacity="0.3"/>
+        <line x1="36" y1="28" x2="47" y2="42" stroke="var(--green)" stroke-width="1.5" opacity="0.3"/>
+        <line x1="25" y1="42" x2="30" y2="52" stroke="var(--green)" stroke-width="1" opacity="0.2"/>
+        <line x1="47" y1="42" x2="42" y2="52" stroke="var(--green)" stroke-width="1" opacity="0.2"/>
+        <line x1="25" y1="42" x2="47" y2="42" stroke="var(--green)" stroke-width="1" opacity="0.15"/>
+        <!-- Crosshair targeting top node -->
+        <circle cx="36" cy="28" r="8" fill="none" stroke="var(--red)" stroke-width="1.2" opacity="0.45"/>
+        <line x1="36" y1="18" x2="36" y2="23" stroke="var(--red)" stroke-width="1.5" opacity="0.65"/>
+        <line x1="36" y1="33" x2="36" y2="38" stroke="var(--red)" stroke-width="1.5" opacity="0.65"/>
+        <line x1="26" y1="28" x2="31" y2="28" stroke="var(--red)" stroke-width="1.5" opacity="0.65"/>
+        <line x1="41" y1="28" x2="46" y2="28" stroke="var(--red)" stroke-width="1.5" opacity="0.65"/>
+      </svg>
+      <span class="brand-wordmark">Pwning<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"
+            {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>
+            {{ .Name }}
+          </a>
+        {{ end }}
+      </nav>
+      {{ partial "theme-toggle.html" . }}
+      <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var btn = document.getElementById('nav-burger');
+  var nav = document.getElementById('site-nav');
+  if(!btn||!nav) return;
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+  // Close on nav link click
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('is-open');
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>

@@ -1,0 +1,45 @@
+{{ define "main" }}
+<div class="container">
+  <section class="hero">
+    <div class="hero__badge">AI Security Research</div>
+    <h1 class="hero__title">{{ replaceRE "AI" "<span class=\"accent\">AI</span>" site.Title | safeHTML }}</h1>
+    <p class="hero__description">{{ site.Params.description }}</p>
+    {{ with .Content }}
+      <div class="hero__content">
+        {{ . }}
+      </div>
+    {{ end }}
+  </section>
+
+  <section class="recent-posts">
+    <div class="section-header">
+      <h2 class="section-title">Latest Research</h2>
+      <a href="{{ "posts/" | relURL }}" class="section-link">View all &rarr;</a>
+    </div>
+    <div class="post-grid">
+      {{ range first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+        <article class="post-card">
+          <div class="post-card__inner">
+            <div class="post-card__meta">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+              <span class="meta-sep">&middot;</span>
+              <span>{{ .ReadingTime }} min read</span>
+            </div>
+            <h3 class="post-card__title">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h3>
+            <p class="post-card__summary">{{ .Summary }}</p>
+            {{ with .Params.tags }}
+              <div class="post-card__tags">
+                {{ range first 3 . }}
+                  <a href="{{ "tags/" | absURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,12 @@
+name = "PwningAI"
+license = "MIT"
+licenselink = "https://github.com/pwningai/pwningai-theme/blob/main/LICENSE"
+description = "A dark-first, minimal Hugo theme for AI security research and cybersecurity blogs."
+homepage = "https://github.com/pwningai/pwningai-theme"
+tags = ["security", "ai", "research", "dark", "minimal", "responsive", "blog"]
+features = ["dark mode", "light mode", "syntax highlighting", "responsive", "RSS"]
+min_version = "0.112.0"
+
+[author]
+  name = "PwningAI"
+  homepage = "https://pwningai.com"
